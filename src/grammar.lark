@@ -1,0 +1,18 @@
+start: declaration* value
+
+declaration: "var" NAME value ";"
+
+?value: NUMBER                         -> number
+      | reference
+      | dictionary
+
+reference: "^(" NAME ")"
+
+dictionary: "table" "(" "[" [pair ("," pair)* [","]] "]" ")"
+pair: NAME "=" value
+
+NUMBER: /\d*\.\d+/
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+
+%import common.WS
+%ignore WS
